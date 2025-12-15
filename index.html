@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивная галерея артефактов</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖼️ Галерея артефактов</h1>
+            <div class="counter">Артефактов: <span id="counter">0</span></div>
+        </header>
+
+        <!-- Форма добавления -->
+        <div class="add-form">
+            <h2>Добавить новый артефакт</h2>
+            <div class="form-group">
+                <input type="text" id="artifact-title" placeholder="Название артефакта" required>
+                <input type="text" id="artifact-category" placeholder="Категория (например: Живопись, Фотография)" required>
+                <input type="url" id="artifact-image" placeholder="URL изображения (https://...)" required>
+            </div>
+            <button id="add-btn" class="btn-primary">
+                <i class="fas fa-plus"></i> Добавить артефакт
+            </button>
+            
+            <!-- Баннер ошибки (скрыт по умолчанию) -->
+            <div id="error-banner" class="error-banner hidden">
+                ⚠️ Заполните все поля правильно!
+            </div>
+        </div>
+
+        <!-- Панель управления -->
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Поиск по категории...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="categories" id="categories-tabs">
+                <!-- Категории будут генерироваться автоматически -->
+                <button class="category-tab active" data-category="all">Все</button>
+            </div>
+            
+            <button id="theme-toggle" class="btn-secondary">
+                <i class="fas fa-moon"></i> Сменить тему
+            </button>
+        </div>
+
+        <!-- Галерея -->
+        <div class="gallery" id="gallery">
+            <!-- Карточки будут добавляться сюда через JS -->
+            <div class="empty-state">
+                <i class="fas fa-images"></i>
+                <p>Галерея пуста. Добавьте первый артефакт!</p>
+            </div>
+        </div>
+
+        <!-- Модальное окно (скрыто) -->
+        <div id="modal" class="modal hidden">
+            <div class="modal-content">
+                <button id="close-modal" class="close-btn">&times;</button>
+                <img id="modal-image" src="" alt="">
+                <div class="modal-info">
+                    <h2 id="modal-title"></h2>
+                    <p id="modal-category"></p>
+                    <p id="modal-description"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
